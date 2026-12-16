@@ -31,6 +31,31 @@ public class UrlController : ControllerBase
         _qrCodeService = qrCodeService;
     }
 
+    // Generates the correct public base URL behind Render's proxy.
+    private string GetBaseUrl()
+    {
+        var forwardedProto =
+            Request.Headers["X-Forwarded-Proto"].ToString();
+
+        var scheme = forwardedProto
+            .Split(',')[0]
+            .Trim();
+
+        if (!string.Equals(
+                scheme,
+                "https",
+                StringComparison.OrdinalIgnoreCase) &&
+            !string.Equals(
+                scheme,
+                "http",
+                StringComparison.OrdinalIgnoreCase))
+        {
+            scheme = Request.Scheme;
+        }
+
+        return $"{scheme}://{Request.Host}";
+    }
+
     [HttpPost("shorten")]
     public IActionResult Shorten(
         [FromBody] CreateShortUrlRequest request)
@@ -69,7 +94,7 @@ public class UrlController : ControllerBase
 
         _storage.Save(mapping);
 
-        var baseUrl = $"{Request.Scheme}://{Request.Host}";
+        var baseUrl = GetBaseUrl();
 
         return Ok(new
         {
@@ -221,7 +246,7 @@ public class UrlController : ControllerBase
         }
 
         var shortUrl =
-            $"{Request.Scheme}://{Request.Host}/{shortCode}";
+            $"{GetBaseUrl()}/{shortCode}";
 
         var qrCodeBytes =
             _qrCodeService.GenerateQrCode(shortUrl);
@@ -243,7 +268,7 @@ public class UrlController : ControllerBase
         }
 
         var shortUrl =
-            $"{Request.Scheme}://{Request.Host}/{shortCode}";
+            $"{GetBaseUrl()}/{shortCode}";
 
         var qrCodeBytes =
             _qrCodeService.GenerateQrCode(shortUrl);
