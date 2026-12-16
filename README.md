@@ -55,6 +55,12 @@ A RESTful URL Shortener API built using ASP.NET Core and PostgreSQL. It allows u
 - **Backend:** Render
 - **Database:** Neon PostgreSQL
 
+## Author
+
+**Pratul Kumar**
+
+GitHub: https://github.com/PratulIsLive
+
 ## License
 
 MIT License
