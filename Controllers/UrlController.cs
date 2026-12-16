@@ -1,3 +1,4 @@
+
 using System.Security.Claims;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
@@ -178,6 +179,7 @@ public class UrlController : ControllerBase
         }
 
         mapping.OriginalUrl = request.OriginalUrl;
+        mapping.ExpiryDate = request.ExpiryDate;
 
         _storage.Update(mapping);
 
