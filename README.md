@@ -1,68 +1,60 @@
-# Smart URL Shortener
+# Smart URL Shortener API
 
-This project started as a backend API built with ASP.NET Core and PostgreSQL and was later extended with a React frontend. Users can register, log in, create short URLs, generate QR codes, and track basic statistics from the dashboard.
+A RESTful URL Shortener API built using ASP.NET Core and PostgreSQL. It allows users to create and manage short URLs, generate QR codes, and track URL visits.
 
-The project helped me understand JWT authentication, Entity Framework Core, PostgreSQL, middleware, and how a frontend communicates with a backend API.
+## Live Demo
+
+- **Live API:** https://smarturlshortenerapi.onrender.com
+- **Swagger:** https://smarturlshortenerapi.onrender.com/swagger
 
 ## Features
 
 - User registration and login
-- JWT authentication with BCrypt password hashing
-- Create short URLs with optional custom codes
-- Redirect short URLs to original links
+- JWT authentication and authorization
+- Password hashing using BCrypt
+- Short URL generation with custom short codes
+- URL redirection
+- Optional URL expiration and expiry date updates
 - QR code generation and download
 - Visit tracking and dashboard analytics
 - Search, sorting, and pagination
 - Update and delete URLs
 - Global exception handling and request logging
-- Swagger documentation
-- Docker support
-- Deployment using Render and NeonDB
 
 ## Tech Stack
 
-### Backend
-- ASP.NET Core
+- C#
+- ASP.NET Core Web API
 - Entity Framework Core
 - PostgreSQL
-- JWT
+- JWT Authentication
 - BCrypt
 - QRCoder
-
-### Frontend
-- React
-- Vite
-- Axios
-
-### Deployment
+- Swagger / OpenAPI
 - Render
-- NeonDB
-- Docker
+- Neon PostgreSQL
 
 ## API Endpoints
 
-### Authentication
-- POST `/api/auth/register`
-- POST `/api/auth/login`
+| Method | Endpoint | Description |
+|---|---|---|
+| POST | `/api/Auth/register` | Register a user |
+| POST | `/api/Auth/login` | User login |
+| POST | `/api/Url/shorten` | Create a short URL |
+| GET | `/api/Url/all` | Get all URLs with filtering and pagination |
+| GET | `/api/Url/dashboard` | Get dashboard statistics |
+| GET | `/api/Url/stats/{shortCode}` | Get URL visit statistics |
+| PUT | `/api/Url/{shortCode}` | Update URL and expiry date |
+| DELETE | `/api/Url/{shortCode}` | Delete a short URL |
+| GET | `/api/Url/qrcode/{shortCode}` | Generate QR code |
+| GET | `/api/Url/qrcode/{shortCode}/download` | Download QR code |
+| GET | `/{shortCode}` | Redirect to original URL |
 
-### URL Management
-- POST `/api/url/shorten`
-- GET `/api/url/all`
-- GET `/api/url/dashboard`
-- GET `/api/url/stats/{shortCode}`
-- PUT `/api/url/{shortCode}`
-- DELETE `/api/url/{shortCode}`
+## Deployment
 
-### QR Code
-- GET `/api/url/qrcode/{shortCode}`
-- GET `/api/url/qrcode/{shortCode}/download`
+- **Backend:** Render
+- **Database:** Neon PostgreSQL
 
-### Redirect
-- GET `/{shortCode}`
+## License
 
-## Running the Project
-
-```bash
-dotnet restore
-dotnet ef database update
-dotnet run
+MIT License
