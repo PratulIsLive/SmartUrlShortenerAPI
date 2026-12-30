@@ -1,6 +1,6 @@
 # Smart URL Shortener API
 
-A RESTful URL Shortener API built using ASP.NET Core and PostgreSQL. It allows users to create and manage short URLs, generate QR codes, and track URL visits.
+A RESTful URL Shortener API built using ASP.NET Core and PostgreSQL. It allows users to create and manage short URLs, generate QR codes and track URL visits.
 
 ## Live Demo
 
@@ -9,17 +9,18 @@ A RESTful URL Shortener API built using ASP.NET Core and PostgreSQL. It allows u
 
 ## Features
 
-- User registration and login
-- JWT authentication and authorization
-- Password hashing using BCrypt
-- Short URL generation with custom short codes
-- URL redirection
-- Optional URL expiration and expiry date updates
-- QR code generation and download
-- Visit tracking and dashboard analytics
-- Search, sorting, and pagination
-- Update and delete URLs
-- Global exception handling and request logging
+- User Registration and Login
+- JWT Authentication and Authorisation
+- Password Hashing using BCrypt
+- Short URL Generation with Custom Short Codes
+- Duplicate Short Code Prevention
+- URL Redirection
+- Optional URL Expiration and Expiry Date Updates
+- QR Code Generation and Download
+- Visit Tracking and Dashboard Analytics
+- Search, Sorting and Pagination
+- Update and Delete URLs
+- Global Exception Handling and Request Logging
 
 ## Tech Stack
 
@@ -41,7 +42,7 @@ A RESTful URL Shortener API built using ASP.NET Core and PostgreSQL. It allows u
 | POST | `/api/Auth/register` | Register a user |
 | POST | `/api/Auth/login` | User login |
 | POST | `/api/Url/shorten` | Create a short URL |
-| GET | `/api/Url/all` | Get all URLs with filtering and pagination |
+| GET | `/api/Url/all` | Get URLs with search and pagination |
 | GET | `/api/Url/dashboard` | Get dashboard statistics |
 | GET | `/api/Url/stats/{shortCode}` | Get URL visit statistics |
 | PUT | `/api/Url/{shortCode}` | Update URL and expiry date |
