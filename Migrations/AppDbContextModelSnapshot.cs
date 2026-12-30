@@ -55,6 +55,9 @@ namespace UrlShortener.API.Migrations
 
                     b.HasKey("Id");
 
+                    b.HasIndex("ShortCode")
+                        .IsUnique();
+
                     b.HasIndex("UserId");
 
                     b.ToTable("UrlMappings");

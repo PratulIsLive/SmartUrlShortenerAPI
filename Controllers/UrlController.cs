@@ -68,31 +68,59 @@ public class UrlController : ControllerBase
             return BadRequest("Invalid URL");
         }
 
-        string shortCode;
+        UrlMapping? mapping = null;
 
         if (!string.IsNullOrWhiteSpace(request.CustomCode))
         {
-            if (_storage.ShortCodeExists(request.CustomCode))
+            var shortCode = request.CustomCode;
+
+            if (_storage.ShortCodeExists(shortCode))
             {
                 return BadRequest("Custom code already exists");
             }
 
-            shortCode = request.CustomCode;
+            mapping = new UrlMapping
+            {
+                OriginalUrl = request.OriginalUrl,
+                ShortCode = shortCode,
+                UserId = CurrentUserId,
+                ExpiryDate = request.ExpiryDate
+            };
+
+            if (!_storage.TrySave(mapping))
+            {
+                return BadRequest("Custom code already exists");
+            }
         }
         else
         {
-            shortCode = _generator.GenerateCode();
+            const int maxAttempts = 5;
+
+            for (int attempt = 0; attempt < maxAttempts; attempt++)
+            {
+                var shortCode = _generator.GenerateCode();
+
+                var newMapping = new UrlMapping
+                {
+                    OriginalUrl = request.OriginalUrl,
+                    ShortCode = shortCode,
+                    UserId = CurrentUserId,
+                    ExpiryDate = request.ExpiryDate
+                };
+
+                if (_storage.TrySave(newMapping))
+                {
+                    mapping = newMapping;
+                    break;
+                }
+            }
+
+            if (mapping == null)
+            {
+                return Conflict(
+                    "Unable to generate a unique short code. Please try again.");
+            }
         }
-
-        var mapping = new UrlMapping
-        {
-            OriginalUrl = request.OriginalUrl,
-            ShortCode = shortCode,
-            UserId = CurrentUserId,
-            ExpiryDate = request.ExpiryDate
-        };
-
-        _storage.Save(mapping);
 
         var baseUrl = GetBaseUrl();
 

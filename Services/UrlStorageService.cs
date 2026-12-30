@@ -1,4 +1,6 @@
+
 using Microsoft.EntityFrameworkCore;
+using Npgsql;
 using UrlShortener.API.Data;
 using UrlShortener.API.Models;
 
@@ -13,10 +15,23 @@ public class UrlStorageService
         _context = context;
     }
 
-    public void Save(UrlMapping mapping)
+    public bool TrySave(UrlMapping mapping)
     {
         _context.UrlMappings.Add(mapping);
-        _context.SaveChanges();
+
+        try
+        {
+            _context.SaveChanges();
+            return true;
+        }
+        catch (DbUpdateException ex)
+            when (ex.InnerException is PostgresException postgresEx &&
+                  postgresEx.SqlState == PostgresErrorCodes.UniqueViolation &&
+                  postgresEx.ConstraintName == "IX_UrlMappings_ShortCode")
+        {
+            _context.Entry(mapping).State = EntityState.Detached;
+            return false;
+        }
     }
 
     public UrlMapping? GetByShortCode(string shortCode)
