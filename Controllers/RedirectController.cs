@@ -1,3 +1,4 @@
+
 using Microsoft.AspNetCore.Mvc;
 using UrlShortener.API.Services;
 
@@ -30,10 +31,7 @@ public class RedirectController : ControllerBase
             return BadRequest("This short URL has expired");
         }
 
-        mapping.VisitCount++;
-        mapping.LastAccessedAt = DateTime.UtcNow;
-
-        _storage.Update(mapping);
+        _storage.IncrementVisitCount(mapping.Id);
 
         return Redirect(mapping.OriginalUrl);
     }

@@ -182,4 +182,13 @@ public class UrlStorageService
                 x.ExpiryDate.HasValue &&
                 x.ExpiryDate < DateTime.UtcNow);
     }
+
+    public void IncrementVisitCount(int id)
+   {
+        _context.UrlMappings
+            .Where(x => x.Id == id)
+            .ExecuteUpdate(setters => setters
+                .SetProperty(x => x.VisitCount, x => x.VisitCount + 1)
+                .SetProperty(x => x.LastAccessedAt, DateTime.UtcNow));
+    }
 }
